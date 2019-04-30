@@ -1,5 +1,5 @@
 ## Getting Started
-1. [[Fluent TypeScript JSON Schema Builder]]
+1. [[Home]]
 1. **API Reference**
    - [[String]]
    - [[Number]]
