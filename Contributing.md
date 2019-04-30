@@ -15,7 +15,7 @@ npm i
 
 Build
 ```
-npm build
+npm run build
 ```
 
 Lint
@@ -25,7 +25,12 @@ npm run lint
 
 Test
 ```
-npm test
+npm run test
+```
+
+Continuous Testing
+```
+npm run watch
 ```
 
 
