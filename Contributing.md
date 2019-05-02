@@ -33,4 +33,8 @@ Continuous Testing
 npm run watch
 ```
 
-
+Remember to increment package version before merging changes.  
+We are following [SemVer](https://semver.org).  
+```
+npm version --no-git-tag-version %newVersion%
+```
