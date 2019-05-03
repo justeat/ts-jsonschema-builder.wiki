@@ -6,6 +6,7 @@
    - [[Object]]
    - [[Array]]
    - [[Boolean]]
+   - [[Combinators]]
 1. [[Esprima expressions]]
 1. [[Contributing]]
 1. [[Resources]]
