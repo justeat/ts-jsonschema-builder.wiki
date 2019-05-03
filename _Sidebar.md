@@ -8,5 +8,6 @@
    - [[Boolean]]
    - [[Combinators]]
 1. [[Esprima expressions]]
+1. [[Known Issues]]
 1. [[Contributing]]
 1. [[Resources]]
