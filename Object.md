@@ -8,6 +8,27 @@ const schema = new Schema<Model>()
     .build();
 ```
 
+### Dictionaries (see [additional properties](https://json-schema.org/understanding-json-schema/reference/object.html#properties))
+Nested Schema is used defining dictionaries (an object with arbitrary properties that are not defined as part of schema)
+
+For example to define a schema for JSON:
+```json
+{
+  "people": {
+    "john": {
+      "age": 50
+    }
+  }
+}
+```
+Schema to validate age: 
+```js
+const personSchema = new Schema<Person>().with(p => p.Age, x => x >= 18;
+const schema = new Schema<Model>()
+    .with(m => m.People, personSchema)
+    .build();
+```
+
 ### Size
 ⚠ Not yet supported.  
 Proposed implementation:
