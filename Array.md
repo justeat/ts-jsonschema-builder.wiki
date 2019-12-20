@@ -2,6 +2,18 @@
 ⚠ Not yet supported.  
 No proposed implementation:
 
+### Array of objects
+
+```typescript
+const schema = new Schema<Model>()
+  .with(x => x.ObjArrayProp, new ArraySchema({
+    items: new Schema<Model2>()
+      .with(x => x.Lvl2ObjProp.Lvl3StrProp, new StringSchema({
+        minLength: 1
+      }))
+  }))
+  .build();
+```
 ### Tuple validation
 
 ```typescript
