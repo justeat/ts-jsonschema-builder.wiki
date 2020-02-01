@@ -26,8 +26,8 @@ Where an object is a dictionary (an object with arbitrary properties that are no
 For example to define a schema for JSON:
 
 ```typescript
-export interface IModel {
-  people: [name: string]: IPerson
+export interface Model {
+  people: [name: string]: Person
 }
 ```
 
