@@ -8,23 +8,45 @@ const schema = new Schema<Model>()
     .build();
 ```
 
+### Nested Schema
+Schema can be split in multiple chunks and applied on child properties.
+
+```typescript
+const lvl2schema = new Schema<Model2>()
+    .with(m => m.Lvl2ObjProp.Lvl3StrProp, /^[A-z]+\.[A-z]+$/);
+
+const schema = new Schema<Model>()
+    .with(m => m.ObjProp, lvl2schema)
+    .build();
+```
+
 ### Dictionaries (see [additional properties](https://json-schema.org/understanding-json-schema/reference/object.html#properties))
-Nested Schema is used defining dictionaries (an object with arbitrary properties that are not defined as part of schema)
+Where an object is a dictionary (an object with arbitrary properties that are not defined as part of schema) use DictionarySchema to define the schema for child items
 
 For example to define a schema for JSON:
+
+```typescript
+export interface IModel {
+  people: [name: string]: IPerson
+}
+```
+
 ```json
 {
   "people": {
     "john": {
-      "age": 50
+      "age": 20
+    },
+    "mary": {
+      "age": 24
     }
   }
 }
 ```
-Schema to validate age: 
+Use DictionarySchema to validate age of each person in dictionary: 
 ```js
 const personSchema = new Schema<Person>().with(p => p.Age, x => x >= 18;
-const schema = new Schema<Model>()
+const schema = new DictionarySchema<Model>()
     .with(m => m.People, personSchema)
     .build();
 ```
